@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: floweruser
+      POSTGRES_PASSWORD: flowerpass
+      POSTGRES_DB: flowerdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - flowerdb-data:/var/lib/postgresql/data
+
+  adminer:
+   image: adminer
+   restart : always
+   ports:
+     - "9090:8080"    
+
+volumes:
+  flowerdb-data:
